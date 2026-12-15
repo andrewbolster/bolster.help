@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.15] - 2026-12-15
+
+- chore: refresh the MCP tool snapshot (84 -> 144 tools) and format it on refresh (#41)
+
+
 ## [0.1.14] - 2026-10-18
 
 - Sign in with a bearer token instead of a cookie (#40)
