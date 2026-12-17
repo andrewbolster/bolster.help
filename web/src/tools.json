@@ -1,6 +1,6 @@
 {
   "source": "https://mcp.bolster.online/mcp/",
-  "fetchedAt": "2026-12-14",
+  "fetchedAt": "2026-12-17",
   "serverInfo": {
     "name": "Andrew Bolster Resources",
     "version": "3.4.10"
@@ -115,6 +115,76 @@
             ],
             "default": null,
             "description": ""
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_daera_agricultural_census",
+      "description": "June Agricultural and Horticultural Census (farms, land, livestock, labour).\n\n    Reads the NISRA PxStat \"Farm Census\" matrices (FCLGD, FCWARD, FCDEA, FCAA) or, with\n    --detailed, an NI-level detail table from the DAERA data-tables workbook.\n\n    Examples:\n        bolster daera agricultural-census --year 2026 --statistic F --statistic C\n        bolster daera agricultural-census --geography ward --year 2026\n        bolster daera agricultural-census --detailed crops --year 2026",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "lgd",
+            "description": "PxStat geography (default: lgd) Choices: ('assembly_area', 'dea', 'lgd', 'ward') Default: 'lgd'."
+          },
+          "statistic": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Statistic code, repeatable (e.g. F, C, S); default all"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Census year (1 June); default all years"
+          },
+          "detailed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Show a DAERA workbook detail table (NI level) instead of the PxStat series Choices: ('cattle', 'crops', 'goats', 'horses', 'labour', 'pigs', 'poultry', 'sheep')"
           }
         },
         "type": "object"
@@ -5621,7 +5691,7 @@
     },
     {
       "name": "bolster_nisra_pxstat_search",
-      "description": "Search the NISRA PxStat catalogue for matrices.\n\n    \\b\n    PATTERN is a case-insensitive regular expression matched against each\n    matrix's label, code and dimension names. Output is one row per matrix: code,\n    label, geography suffix (LGD, DEA, SOA, HSCT, NI or other), last_updated,\n    first_period, last_period, dimensions and stale (catalogue update more than\n    two years old; check last_period for the data's own end). With --fuzzy and\n    no match, near matches are listed best first with a score column.\n\n    Examples:\n        Find business inquiry matrices::\n\n            bolster nisra pxstat-search \"business inquiry\"\n\n        Only the Local Government District breakdowns::\n\n            bolster nisra pxstat-search \"apprentice\" --geography LGD\n\n        Tolerate typos::\n\n            bolster nisra pxstat-search \"dwelings\" --fuzzy\n\n    Source:\n        NISRA PxStat: https://data.nisra.gov.uk/",
+      "description": "Search the NISRA PxStat catalogue for matrices.\n\n    \\b\n    PATTERN is a case-insensitive regular expression matched against each\n    matrix's label, code and dimension names. Output is one row per matrix: code,\n    label, geography suffix (LGD, DEA, SOA, HSCT, NI or other), last_updated,\n    first_period, last_period, dimensions and stale (catalogue update more than\n    two years old; check last_period for the data's own end). With --fuzzy and\n    no match, near matches are listed best first with a score column. A word with\n    no direct match that is in the curated synonym map (e.g. energy, dwelling) is\n    retried with its mapped terms and the output gains a matched_via column\n    (synonym:<term>); --no-synonyms turns this off.\n\n    Examples:\n        Find business inquiry matrices::\n\n            bolster nisra pxstat-search \"business inquiry\"\n\n        Only the Local Government District breakdowns::\n\n            bolster nisra pxstat-search \"apprentice\" --geography LGD\n\n        Tolerate typos::\n\n            bolster nisra pxstat-search \"dwelings\" --fuzzy\n\n    Source:\n        NISRA PxStat: https://data.nisra.gov.uk/",
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
@@ -5652,6 +5722,18 @@
             ],
             "default": false,
             "description": "If nothing matches, rank near matches by word similarity Default: False."
+          },
+          "no_synonyms": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Do not retry an empty search with the curated synonym map Default: False."
           },
           "force_refresh": {
             "anyOf": [
@@ -7216,6 +7298,64 @@
             ],
             "default": false,
             "description": "If the latest release cannot be found, serve the module's pinned earlier release instead of failing. The output then has fallback_used, requested_period and served_period columns. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_psni_use_of_force",
+      "description": "PSNI police recorded use of force statistics.\n\n    Uses of force recorded by officers (not people or incidents), from the workbooks\n    accompanying the PSNI reports. The newest edition is a rolling 1 October to\n    30 September year; earlier editions are April to March years, and the two are never\n    combined (see the ``period_type`` column). Gender, age and ethnicity are as perceived\n    by the reporting officer.\n\n    \\b\n    Tables: summary, district, location, incident-type, duty-type, gender-age,\n    gender, age, ethnicity\n\n    Examples:\n    \\b\n        bolster psni use-of-force --list-editions\n        bolster psni use-of-force --table district\n        bolster psni use-of-force --table age --period 2025-03-31 --format csv\n\n    Source:\n        https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/statistics-police-use-force",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "summary",
+            "description": "Which table to retrieve Choices: ('summary', 'district', 'location', 'incident-type', 'duty-type', 'gender-age', 'gender', 'age', 'ethnicity') Default: 'summary'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End date of the edition, e.g. 2025-03-31 (default: latest)"
+          },
+          "list_editions": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "List the published editions and exit Default: False."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
           }
         },
         "type": "object"
