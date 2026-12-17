@@ -6,13 +6,15 @@
 // pick one up — no second file to remember to edit.
 //
 // EXCLUDED_TOOLS is the escape hatch for the rare tool that genuinely
-// shouldn't be reachable anonymously (e.g. a real write side-effect, or a
-// per-call cost the proxy has no budget for) — empty until a real case
-// shows up. Add an entry only for a concrete, verified reason, not a
-// precautionary default.
+// shouldn't be reachable anonymously (a real write side-effect, or a per-call
+// cost the proxy has no budget for). Add an entry only for a concrete,
+// verified reason, not a precautionary default.
 import snapshot from "../../web/src/tools.json";
 
-export const EXCLUDED_TOOLS = {};
+export const EXCLUDED_TOOLS = {
+  bolster_get_precipitation: "every call spends the Met Office API key quota",
+  send_contact_message: "write side-effect: delivers mail to a real inbox",
+};
 
 export const ALLOWED_TOOLS = new Set(
   snapshot.tools.map((tool) => tool.name).filter((name) => !(name in EXCLUDED_TOOLS)),
