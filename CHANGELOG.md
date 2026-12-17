@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.17] - 2026-12-17
+
+- chore: refresh the MCP tool snapshot (144 -> 146 tools) (#43)
+
+
 ## [0.1.16] - 2026-12-17
 
 - fix: exclude the metered and mail-sending tools from the public proxy again (#42)
