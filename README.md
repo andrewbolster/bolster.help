@@ -274,12 +274,15 @@ Three assertions are load-bearing rather than incidental:
 - **Every allowlisted tool has a fixture.** Otherwise it is a tool nobody has
   checked is reachable by any phrasing at all.
 - **`bolster_get_precipitation` and `send_contact_message` stay excluded**, by
-  name — one spends a metered third-party key per call, the other delivers mail
-  to a real inbox. The test fails if either is quietly added back.
+  name in `EXCLUDED_TOOLS` — one spends a metered third-party key per call, the
+  other delivers mail to a real inbox. `tests/unit/allowlist.test.mjs` fails if
+  either is quietly added back.
 
-`tools.json` is a manual snapshot and the allowlist is hand-written against it,
-so nothing keeps them in step automatically. The network checks run weekly in CI
-for that reason; drift there is silent at runtime.
+`tools.json` is a manual snapshot and the allowlist is derived from it (every
+tool in the snapshot is allowed except those in `EXCLUDED_TOOLS`), so a tool
+only becomes reachable once `npm run refresh-tools` is run. The network checks
+run weekly in CI to catch drift between the snapshot and the live server; drift
+there is silent at runtime.
 
 ## Local development
 
