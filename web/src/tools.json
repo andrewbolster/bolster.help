@@ -1,6 +1,6 @@
 {
   "source": "https://mcp.bolster.online/mcp/",
-  "fetchedAt": "2026-12-17",
+  "fetchedAt": "2026-12-18",
   "serverInfo": {
     "name": "Andrew Bolster Resources",
     "version": "3.4.10"
@@ -769,6 +769,52 @@
             ],
             "default": false,
             "description": "Fetch every area (36 pages of about 5 MB each; slow on a cold cache). Default: False."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_dfc_pension_credit_takeup",
+      "description": "Pension Credit take-up estimates for Northern Ireland (Department for Communities).\n\n    Annual estimates of the share of people entitled to Pension Credit who claim it, by caseload and by\n    expenditure. Rates are fractions, amounts are pounds per week, and only point estimates are published.\n    These are Official Statistics in Development: earlier years are revised in each edition.\n\n    \\b\n    Examples:\n\n        National take-up for every year in the latest edition::\n\n            bolster dfc pension-credit-takeup\n\n        Take-up by Local Government District::\n\n            bolster dfc pension-credit-takeup --dataset lgd\n\n        The workbook's tables::\n\n            bolster dfc pension-credit-takeup --dataset tables\n\n    Source:\n        https://www.communities-ni.gov.uk/articles/pension-credit-statistics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "national",
+            "description": "national: take-up by year (Tables 1-2). family-type, age, lgd, unclaimed-bands: latest year (Tables 3-6). tables: list the workbook's tables Choices: ('national', 'family-type', 'age', 'lgd', 'unclaimed-bands', 'tables') Default: 'national'."
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Financial year start, such as 2023 for 2023/24 (default: every year published)"
           },
           "force_refresh": {
             "anyOf": [
@@ -2716,6 +2762,52 @@
             ],
             "default": false,
             "description": "Show summary statistics instead of full data Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_justice_youth_engagement",
+      "description": "Youth Engagement statistics for Northern Ireland (Department of Justice).\n\n    \\b\n    Annual counts of cases relating to young people aged 10 to 17 who came into\n    formal contact with the criminal justice system and were prosecuted by the\n    PPS, the referral decision, and the Youth Engagement clinic process that\n    follows. Counts are cases, not people, and exclude informal out of court\n    disposals such as Community Resolution Notices. Cases awaiting a PPS\n    decision have no outcome yet, so the latest year is incomplete.\n\n    \\b\n    Examples:\n\n        Referral decisions by financial year::\n\n            bolster justice youth-engagement\n\n        Clinic outcomes by age at the date of offence::\n\n            bolster justice youth-engagement --dataset clinic-outcomes-age\n\n        Check that totals agree across the tables::\n\n            bolster justice youth-engagement --dataset checks\n\n    Source:\n        https://www.justice-ni.gov.uk/topics/statistics-and-research/youth-justice-statistics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "referrals",
+            "description": "Which table to read; checks compares totals across tables and tables lists the workbook's worksheets Choices: ('referrals', 'referrals-gender', 'referrals-age', 'other-outcome-reasons', 'clinic-outcomes', 'clinic-outcomes-gender', 'clinic-outcomes-age', 'removal-reasons', 'stage-durations', 'legal-representation', 'victim-involvement', 'survey-young-person', 'survey-parent-carer', 'checks', 'tables') Default: 'referrals'."
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Start of the edition's financial year, e.g. 2025 for 2025/26 (default: latest)"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
           }
         },
         "type": "object"
@@ -6183,6 +6275,76 @@
       }
     },
     {
+      "name": "bolster_nisra_school_level_enrolments",
+      "description": "Primary school enrolments, school by school (Department of Education school census).\n\n    \\b\n    One row per primary school (and grammar preparatory department), keyed on\n    the seven-digit DE reference, from 2009/10. Withheld figures are blank,\n    never zero. lgd is the district of the school's location, not of the\n    pupils' residence, and is blank before 2014/15.\n\n    Examples:\n        Pupils by year group in 2023/24::\n\n            bolster nisra school-level-enrolments --year 2023/24\n\n        Total enrolment of one school over time::\n\n            bolster nisra school-level-enrolments --dataset history --school-ref 3016447\n\n        Available places (reception to year 7 actual enrolment, not the school total)::\n\n            bolster nisra school-level-enrolments --dataset available-places --year 2023/24\n\n    Source:\n        https://www.education-ni.gov.uk/articles/school-enrolments-school-level-data",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "enrolments",
+            "description": "enrolments, free-school-meals, sen, unfilled-places (2010/11-2015/16), available-places (2016/17 on) and reference: one row per primary school for one --year. history: long format across years. totals: Northern Ireland sums per year. editions: the published school years Choices: ('enrolments', 'free-school-meals', 'sen', 'unfilled-places', 'available-places', 'reference', 'history', 'totals', 'editions') Default: 'enrolments'."
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "School year such as 2023/24 or 2023 (repeat for history/totals)"
+          },
+          "school_refs": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "DE school reference (history; repeatable)"
+          },
+          "measures": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "History measure (repeatable; default total_enrolment) Choices: ('nursery_full_time', 'nursery_part_time', 'nursery', 'pre_school_age_specialist_provision', 'reception', 'year_1', 'year_2', 'year_3', 'year_4', 'year_5', 'year_6', 'year_7', 'total_enrolment', 'approved_admissions', 'approved_enrolment', 'unfilled_places', 'places_approved_enrolment', 'places_actual_enrolment_reception_to_year_7', 'places_supernumerary_pupils', 'available_places')"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_nisra_smoking_cessation",
       "description": "Stop smoking service statistics from NISRA PxStat.\n\n    \\b\n    People setting a quit date with an HSC stop smoking service and the\n    self-reported outcome at 4 weeks (and 52 weeks by HSC Trust). The latest\n    year is whatever PxStat holds; see the financial_year column. The\n    bulletin-* datasets read the 2025/26 Excel bulletin instead, which PxStat\n    does not yet carry; they have a source column and are not merged with the\n    PxStat series.\n\n    Examples:\n        Northern Ireland series::\n\n            bolster nisra smoking-cessation\n\n        2025/26 outcomes by HSC Trust from the bulletin::\n\n            bolster nisra smoking-cessation --dataset bulletin-trust\n\n        Outcomes by HSC Trust::\n\n            bolster nisra smoking-cessation --dataset trust\n\n    Source:\n        https://www.health-ni.gov.uk/publications/statistics-smoking-cessation-services-northern-ireland-202526",
       "inputSchema": {
@@ -6791,6 +6953,76 @@
             ],
             "default": false,
             "description": "Bypass cache and re-download. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_psni_anti_social_behaviour",
+      "description": "PSNI anti-social behaviour (ASB) incidents recorded by the police.\n\n    Calls for service recorded under the National Standard for Incident Recording, a separate\n    series from recorded crime. Workbook tables (rolling-year, year-to-date, monthly-total,\n    monthly-district) read one monthly edition: the latest 12 months to the end of a month, which\n    is not a financial year (see the ``period_type`` column). The annual table is the NISRA\n    PxStat financial-year series by area and is never combined with the workbook tables.\n\n    \\b\n    Examples:\n        bolster psni anti-social-behaviour --list-editions\n        bolster psni anti-social-behaviour --table rolling-year\n        bolster psni anti-social-behaviour --table monthly-district --period 2026-03-31\n        bolster psni anti-social-behaviour --table annual --geography dea --format csv\n\n    Source:\n        https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/anti-social-behaviour-statistics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "table": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "rolling-year",
+            "description": "Which table to retrieve Choices: ('rolling-year', 'year-to-date', 'monthly-total', 'monthly-district', 'annual') Default: 'rolling-year'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "End date of the workbook edition, e.g. 2026-03-31 (default: latest)"
+          },
+          "geography": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "lgd",
+            "description": "Area type for --table annual Choices: ('lgd', 'dea', 'assembly_area', 'health_trust', 'urban_rural', 'ward') Default: 'lgd'."
+          },
+          "list_editions": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "List the published workbook editions and exit Default: False."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
           }
         },
         "type": "object"
