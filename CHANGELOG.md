@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.18] - 2026-12-18
+
+- chore: refresh the MCP tool snapshot (146 -> 150 tools) (#44)
+
+
 ## [0.1.17] - 2026-12-17
 
 - chore: refresh the MCP tool snapshot (144 -> 146 tools) (#43)
