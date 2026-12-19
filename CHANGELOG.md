@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.21] - 2026-12-19
+
+- chore: refresh the MCP tool snapshot after rss_read was removed from the origin (#47)
+
+
 ## [0.1.20] - 2026-12-19
 
 - chore: refresh the MCP tool snapshot after the origin stopped exposing server paths (#46)
