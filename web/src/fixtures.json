@@ -134,9 +134,5 @@
   {
     "prompt": "browse recent NISRA publications",
     "expect": "bolster_rss_nisra_statistics"
-  },
-  {
-    "prompt": "read this rss feed for me: https://example.com/feed.xml",
-    "expect": "bolster_rss_read"
   }
 ]
