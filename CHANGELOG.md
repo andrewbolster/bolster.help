@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.22] - 2026-12-19
+
+- fix: drop the question fixture for the removed rss_read tool (#48)
+
+
 ## [0.1.21] - 2026-12-19
 
 - chore: refresh the MCP tool snapshot after rss_read was removed from the origin (#47)
