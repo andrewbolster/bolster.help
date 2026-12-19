@@ -1,6 +1,6 @@
 {
   "source": "https://mcp.bolster.online/mcp/",
-  "fetchedAt": "2026-12-18",
+  "fetchedAt": "2026-12-19",
   "serverInfo": {
     "name": "Andrew Bolster Resources",
     "version": "3.4.10"
@@ -47,6 +47,64 @@
             ],
             "default": null,
             "description": "Filter data to a single calendar year."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_boe_mortgage_market",
+      "description": "Bank of England quoted mortgage rates and mortgage approvals (UK).\n\n    \\b\n    Monthly UK series from the Bank of England IADB, each carrying its series\n    code and the Bank's description. Northern Ireland has no separate mortgage\n    rate or approvals series: these are UK aggregates.\n\n    Examples:\n        bolster boe-mortgage-market --period 2026-10\n        bolster boe-mortgage-market --dataset approvals --start-year 2021\n\n    Source:\n        https://www.bankofengland.co.uk/boeapps/database/",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "rates",
+            "description": "rates: quoted fixed mortgage rates by LTV. approvals: house purchase and remortgaging approvals. Choices: ('rates', 'approvals') Default: 'rates'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Month such as 2026-10; an unpublished month is an error"
+          },
+          "start_year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": 2000,
+            "description": "First calendar year to request Default: 2000."
           },
           "force_refresh": {
             "anyOf": [
@@ -115,6 +173,88 @@
             ],
             "default": null,
             "description": ""
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_cso_property_market",
+      "description": "Ireland (Republic) house prices, RTB rents and new dwelling completions (CSO).\n\n    \\b\n    Central Statistics Office PxStat cubes, in euro: the Residential Property\n    Price Index (HPM09 / HPM06 / HPQ01), the Residential Tenancies Board\n    average monthly rent of new tenancies (RIA02 / RIH02 / RIQ02) and new\n    dwelling completions (NDQ01 / NDQ06 / NDA01). Context for comparison with\n    Northern Ireland, not a substitute for the NISRA and LPS series.\n\n    Examples:\n        bolster cso-property-market --dataset rppi --area \"Dublin - houses\" --period 2026-10\n        bolster cso-property-market --dataset rents --frequency quarterly --area Dublin\n\n    Source:\n        https://data.cso.ie/",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "rppi",
+            "description": "rppi: Residential Property Price Index (monthly). rppi-status: national RPPI new vs existing (quarterly). rents: RTB average new-tenancy rent (EUR/month). completions: national quarterly new dwelling completions. completions-la: by local authority. completions-annual: annual by Eircode routing key. Choices: ('rppi', 'rppi-status', 'rents', 'completions', 'completions-la', 'completions-annual') Default: 'rppi'."
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "RPPI category (e.g. 'Dublin - houses'), RTB location (e.g. Dublin) or local authority name"
+          },
+          "base": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "2015",
+            "description": "RPPI base year Choices: ('2015', '2005') Default: '2015'."
+          },
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "annual",
+            "description": "RTB rent frequency Choices: ('annual', 'half-yearly', 'quarterly') Default: 'annual'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One period (2026-10, 2026Q3, 2025); an unpublished period is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
           }
         },
         "type": "object"
@@ -1597,6 +1737,52 @@
       }
     },
     {
+      "name": "bolster_dfi_planning_statistics",
+      "description": "Planning applications received, decided, approved and withdrawn by council.\n\n    \\b\n    Counted from the Department for Infrastructure's application-level annual\n    datasets on OpenDataNI: applications received, decided (approved or\n    refused), approved, withdrawn and live at 31 March, by council and\n    financial year, with the approval rate. Counts are of applications, not\n    dwellings.\n\n    Examples:\n        Every council and year::\n\n            bolster dfi planning-statistics\n\n        Housing and other development categories for one year::\n\n            bolster dfi planning-statistics --financial-year 2025/26 --by stats-category\n\n    Source:\n        https://www.opendatani.gov.uk/@department-for-infrastructure/northern-ireland-planning-statistics-annual-dataset",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "financial_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Year such as 2025/26 (default: every published year); an unpublished year is an error"
+          },
+          "by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Split each council and year further (stats-category: Residential is the housing category) Choices: ('stats-category', 'housing-type', 'classification', 'application-type')"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass the cache and re-download Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_dfi_school_travel",
       "description": "YPBAS: travel to and from school.\n\n    \\b\n    How young people travel to and from school, how they would like to\n    travel, perceived road safety, and walking/cycling participation. Detail\n    tables carry 95% confidence intervals and break down by sex and school\n    year group; trend tables cover 2016, 2019, 2022 and 2025.\n\n    Examples:\n        Latest detail tables::\n\n            bolster dfi school-travel\n\n        Multi-year trend::\n\n            bolster dfi school-travel --table trend\n\n        Year-group breakdown for one question::\n\n            bolster dfi school-travel --breakdown year_group --question \"travel most of the way TO school\"\n\n        List the available questions::\n\n            bolster dfi school-travel --list-questions\n\n    Source:\n        https://www.infrastructure-ni.gov.uk/articles/young-persons-behaviour-and-attitude-survey",
       "inputSchema": {
@@ -1819,6 +2005,64 @@
       }
     },
     {
+      "name": "bolster_ecb_mortgage_rates",
+      "description": "ECB new-business house-purchase lending rates and volumes (Ireland, euro area).\n\n    \\b\n    ECB MFI interest rate statistics (MIR): the annualised agreed rate on new\n    loans to households for house purchase, and the new-business volume.\n    Northern Ireland uses sterling and has no euro mortgage statistics.\n\n    Examples:\n        bolster ecb-mortgage-rates --area IE --period 2026-10\n        bolster ecb-mortgage-rates --dataset volumes\n\n    Source:\n        https://data.ecb.europa.eu/data/datasets/MIR/",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "rates",
+            "description": "rates: new-business house-purchase rate (per cent). volumes: new-business volume (EUR million). Choices: ('rates', 'volumes') Default: 'rates'."
+          },
+          "areas": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ECB area code, repeatable (IE Ireland, U2 euro area); default both Choices: ('IE', 'U2')"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Month such as 2026-10; an unpublished month is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_education_suspensions",
       "description": "NI Pupil Suspensions and Expulsions (Department of Education).\n\n    \\b\n    Annual suspension statistics for pupils of compulsory school age in\n    Northern Ireland, covering 2011/12 to present.\n\n    Examples:\n        Full suspension time series::\n\n            bolster education suspensions\n\n        Filter to a single academic year::\n\n            bolster education suspensions --year 2023/24\n\n        Summary overview::\n\n            bolster education suspensions --summary\n\n        Save as CSV::\n\n            bolster education suspensions --save suspensions.csv\n\n    Source:\n        https://www.education-ni.gov.uk/articles/pupil-suspensions-and-expulsions",
       "inputSchema": {
@@ -1859,6 +2103,64 @@
             ],
             "default": false,
             "description": "Show summary statistics instead of full data Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_eurostat_housing",
+      "description": "Eurostat housing indicators: EU, euro area, Ireland and large member states.\n\n    \\b\n    House price index (annual and quarterly change, new and existing\n    dwellings), HICP actual rentals for housing and the housing cost\n    overburden rate, each with Eurostat's observation flag (p provisional,\n    e estimated, b break in series).\n\n    Examples:\n        bolster eurostat-housing --area IE --area EU27_2020 --period 2026Q2\n        bolster eurostat-housing --dataset overburden --area IE\n\n    Source:\n        https://ec.europa.eu/eurostat/web/main/data/database",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "hpi",
+            "description": "hpi: house price index and rates of change (prc_hpi_q, quarterly). rents: HICP actual rental payments (prc_hicp_minr, monthly). overburden: housing cost overburden rate (ilc_lvho07a, annual). Choices: ('hpi', 'rents', 'overburden') Default: 'hpi'."
+          },
+          "areas": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Eurostat geo code, repeatable (default all) Choices: ('DE', 'EA', 'ES', 'EU27_2020', 'FR', 'IE', 'IT', 'NL', 'PL', 'UK')"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "One period (2026Q2, 2026-11, 2025); an unpublished period is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
           }
         },
         "type": "object"
@@ -1963,6 +2265,122 @@
             ],
             "default": "precipitation.png",
             "description": "Output filename for the precipitation map image (default: precipitation.png) Default: 'precipitation.png'."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_hmrc_property_transactions",
+      "description": "HMRC monthly property transactions of GBP 40,000 or more (UK and nations).\n\n    \\b\n    Residential and non-residential completions, from April 2005. England and\n    Northern Ireland are counted from Stamp Duty Land Tax returns; the latest\n    months are provisional. Seasonally adjusted counts exist for the UK only.\n\n    Examples:\n        bolster hmrc-property-transactions --area-code N92000002 --property-type residential\n        bolster hmrc-property-transactions --period 2026-10\n\n    Source:\n        https://www.gov.uk/government/statistics/monthly-property-transactions-completed-in-the-uk-with-value-40000-or-above",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Month such as 2026-10; an unpublished month is an error"
+          },
+          "area_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "ONS code: N92000002 NI, E92000001 England, S92000003 Scotland, W92000004 Wales, K02000001 UK"
+          },
+          "property_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "residential or non_residential (default both) Choices: ('non_residential', 'residential')"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_invest_ni",
+      "description": "Invest NI offers of financial assistance by district and financial year.\n\n    \\b\n    Offers approved 2021/22 to 2025/26: number of offers, assistance offered,\n    investment promoted and jobs to be created. An offer is not a payment.\n    The total tables include offers that are not disclosed; the detail file\n    holds only the disclosed ones, so its sums are lower.\n\n    Examples:\n        bolster invest-ni --financial-year 2025/26\n        bolster invest-ni --dataset published-by-lgd --group-by sector\n\n    Source:\n        https://www.opendatani.gov.uk/@invest-northern-ireland/invest-ni-open-data-latest-5year",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "lgd",
+            "description": "lgd/sector: ODS total tables incl. undisclosed offers. published-*: the disclosed offers in the XLSX detail. Choices: ('lgd', 'sector', 'published-offers', 'published-by-lgd') Default: 'lgd'."
+          },
+          "group_by": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Extra breakdown (only with --dataset published-by-lgd) Choices: ('type_of_support', 'sector', 'ownership', 'business_size')"
+          },
+          "financial_year": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Year such as 2025/26; an unpublished year is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
           }
         },
         "type": "object"
@@ -3395,6 +3813,52 @@
       }
     },
     {
+      "name": "bolster_nisra_census_tenure",
+      "description": "Census household tenure, including private renting, by district.\n\n    \\b\n    Counts of households (not rents). Private renting in TS031 is\n    \"Rented from: Private landlord or letting agency\".\n\n    Examples:\n        bolster nisra census-tenure --year 2021\n        bolster nisra census-tenure --dataset history\n\n    Source:\n        https://www.nisra.gov.uk/statistics/census",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "by-lgd",
+            "description": "by-lgd: households by tenure and district (TS031, 2011 and 2021). history: NI by tenure 1981-2021 (TS001). Choices: ('by-lgd', 'history') Default: 'by-lgd'."
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Census year (by-lgd only); an unpublished year is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_nisra_civil_partnerships",
       "description": "NISRA Monthly Civil Partnership Registrations Statistics.\n\n    Retrieves monthly civil partnership registration data for Northern Ireland.\n\n    Civil partnerships became legal in Northern Ireland in December 2005.\n    The data is published monthly with provisional figures for the current year\n    and final figures for previous years.\n\n    Examples:\n        Get latest civil partnerships data::\n\n            bolster nisra civil-partnerships --latest\n\n        Filter for a specific year::\n\n            bolster nisra civil-partnerships --latest --year 2024\n\n        Show annual summary::\n\n            bolster nisra civil-partnerships --latest --summary\n\n        Save to file::\n\n            bolster nisra civil-partnerships --latest --save civil_partnerships.csv\n\n    Data Notes:\n        - Monthly time series from 2006 to present\n        - Typically 80-120 civil partnerships per year\n        - Numbers generally lower than marriages (5-10 per month average)\n        - COVID-19 Note: 2020-2021 shows reduced registrations\n\n    Returns:\n        DataFrame with columns:\n            - date: First day of month (datetime)\n            - year: Year of registration\n            - month: Month name\n            - civil_partnerships: Number of civil partnership registrations\n\n    Note:\n        Source: https://www.nisra.gov.uk/statistics/births-deaths-and-marriages/civil-partnerships",
       "inputSchema": {
@@ -4515,6 +4979,40 @@
       }
     },
     {
+      "name": "bolster_nisra_household_income",
+      "description": "Gross disposable household income per head (GBP, current prices) for NI and the UK nations.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Calendar year; an unpublished year is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_nisra_housing_bulletin",
       "description": "NI Housing Bulletin (DfC, quarterly).\n\n    \\b\n    Quarterly housing statistics from the Department for Communities - social\n    housing starts and completions by tenure, the dwelling stock by tenure and\n    district, the social housing waiting list and allocations (in households\n    and individuals), new dwelling sales and prices, the Affordable Warmth\n    Scheme, and the quarterly homelessness tables (households presenting and\n    accepted as homeless, by reason and by household type).\n\n    \\b\n    The homelessness tables are Northern Ireland-wide; the six-monthly\n    LGD-level series is available via `bolster nisra homelessness`.\n\n    Examples:\n        Dwelling stock by tenure and district (default)::\n\n            bolster nisra housing-bulletin\n\n        See what tables are published::\n\n            bolster nisra housing-bulletin --list-tables\n\n        Social housing starts by tenure::\n\n            bolster nisra housing-bulletin --table starts\n\n        New dwelling sales and average prices::\n\n            bolster nisra housing-bulletin --table sales --summary\n\n        Households presenting as homeless, by reason::\n\n            bolster nisra housing-bulletin --table presentations-reason\n\n        Save as JSON::\n\n            bolster nisra housing-bulletin --table waiting-list --format json --save wl.json\n\n    Source:\n        https://www.communities-ni.gov.uk/articles/northern-ireland-housing-bulletin",
       "inputSchema": {
@@ -4579,6 +5077,52 @@
             ],
             "default": false,
             "description": "If the latest release cannot be found, serve the module's pinned earlier release instead of failing. The output then has fallback_used, requested_period and served_period columns. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_nisra_housing_indicators",
+      "description": "District housing affordability and pressure indicators (PfG, via PxStat).\n\n    \\b\n    Survey estimates (cost-burden, suitable) carry sampling error; the stress\n    figure is an administrative count of waiting-list applicants.\n\n    Examples:\n        Housing stress by district::\n\n            bolster nisra housing-indicators\n\n        Satisfaction with home, with confidence intervals::\n\n            bolster nisra housing-indicators --dataset suitable --period 2025/26",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "stress",
+            "description": "cost-burden: % households spending 30%+ of income on housing (FRS, 3-year windows). stress: waiting-list households in housing stress (count). suitable: % satisfied with their home (CHS, with 95% CI). Choices: ('cost-burden', 'cost-burden-ni', 'stress', 'suitable') Default: 'stress'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Period as published, e.g. 2025/26 or '2021/22 - 2023/24'; unpublished is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
           }
         },
         "type": "object"
@@ -5293,6 +5837,52 @@
       }
     },
     {
+      "name": "bolster_nisra_mortgage_cases",
+      "description": "Annual High Court mortgage cases and final orders by district (NICTS).",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "cases",
+            "description": "cases: received and disposed. orders: final orders by type. Choices: ('cases', 'orders') Default: 'cases'."
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Calendar year; an unpublished year is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_nisra_neet",
       "description": "NISRA Young People Not in Education, Employment or Training (NEET).\n\n    \\b\n    Quarterly Labour Force Survey estimates of 16-24 year olds who are NEET,\n    from January-March 2013 to present. NEET is broader than youth\n    unemployment: it counts both unemployed and economically inactive young\n    people who are not in any education or training.\n\n    \\b\n    Tables:\n        quarterly   - Full time series with counts, rates and 95% confidence intervals\n        status      - Labour market status of all 16-24 year olds (latest quarter)\n        uk          - NI versus UK NEET rate (latest quarter)\n        composition - NEET split into unemployed and economically inactive\n        gender-gap  - Male minus female NEET rate, in percentage points\n\n    Examples:\n        Full quarterly series::\n\n            bolster nisra neet\n\n        NI versus UK comparison::\n\n            bolster nisra neet --table uk\n\n        2025 quarters saved as JSON::\n\n            bolster nisra neet --year 2025 --format json --save neet2025.json\n\n    Source:\n        https://www.nisra.gov.uk/statistics/labour-market-and-social-welfare",
       "inputSchema": {
@@ -5321,6 +5911,76 @@
             ],
             "default": null,
             "description": "Filter the quarterly series to a specific year Default: None."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_nisra_new_dwellings",
+      "description": "New dwelling starts and completions (LPS via OpenDataNI), quarterly.\n\n    \\b\n    Counts of new dwellings started or completed, from NI Building Control\n    records, by district, development type (private/speculative or social\n    housing) or property type (apartments or houses).\n\n    Examples:\n        Completions by district::\n\n            bolster nisra new-dwellings\n\n        Social housing starts by district in one quarter::\n\n            bolster nisra new-dwellings --measure starts --development-type social --period 2025Q3\n\n    Source:\n        https://www.opendatani.gov.uk/@land-property/northern-ireland-new-dwelling-completions",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "measure": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "completions",
+            "description": "Choices: ('starts', 'completions') Default: 'completions'."
+          },
+          "breakdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "lgd",
+            "description": "lgd: 11 districts from 2015Q2. legacy-district: 26 councils 2005Q1-2015Q1. Others: NI totals from 2005Q1. Choices: ('lgd', 'legacy-district', 'development-type', 'property-type') Default: 'lgd'."
+          },
+          "development_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "all",
+            "description": "Development type filter (only with --by lgd) Choices: ('all', 'private_speculative', 'social') Default: 'all'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quarter such as 2025Q3; an unpublished quarter is an error"
           },
           "force_refresh": {
             "anyOf": [
@@ -5669,6 +6329,110 @@
             ],
             "default": false,
             "description": "Bypass cache and download fresh data Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_nisra_property_sales",
+      "description": "Sub-regional residential property sales and sale-price statistics (LPS).\n\n    \\b\n    Quarterly verified residential sales by district or urban/rural, and annual\n    descriptive sale-price statistics (count, minimum, quartiles, median, mean,\n    maximum, in GBP) by district and accommodation type, by ward, or by\n    district and sale type. Prices are unstandardised and withheld (blank)\n    where fewer than 30 sales qualify; use the House Price Index for change.\n\n    Examples:\n        Quarterly sales by district::\n\n            bolster nisra property-sales\n\n        Median prices by district and accommodation type in 2024::\n\n            bolster nisra property-sales --dataset prices-accommodation --year 2024\n\n    Source:\n        https://www.finance-ni.gov.uk/articles/northern-ireland-house-price-index",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "sales-lgd",
+            "description": "sales-*: quarterly verified sales counts. prices-*: annual descriptive sale-price statistics (GBP). Choices: ('sales-lgd', 'sales-urban-rural', 'prices-accommodation', 'prices-ward', 'prices-sale-type') Default: 'sales-lgd'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quarter such as 2025Q4 (sales datasets); an unpublished quarter is an error"
+          },
+          "year": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Calendar year (prices datasets); an unpublished year is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_nisra_property_vacancy",
+      "description": "Quarterly property vacancy rates by district and sector (LPS).\n\n    \\b\n    Properties recorded as vacant on the LPS rating system, as a percentage of\n    all properties, by district for domestic, non-domestic and all properties.\n\n    Examples:\n        Latest combined series::\n\n            bolster nisra property-vacancy\n\n        Only the PxStat copy::\n\n            bolster nisra property-vacancy --source pxstat\n\n    Source:\n        https://www.opendatani.gov.uk/@land-property/quarterly-property-vacancy-rates-by-district-council-and-sector",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "combined",
+            "description": "combined: PxStat first, OpenDataNI for the other quarters (see the source column). Choices: ('combined', 'pxstat', 'opendatani') Default: 'combined'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Quarter such as 2026Q3; an unpublished quarter is an error"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Force re-download even if cached Default: False."
           }
         },
         "type": "object"
@@ -6959,6 +7723,76 @@
       }
     },
     {
+      "name": "bolster_ons_private_rents",
+      "description": "ONS Price Index of Private Rents (UK, nations, regions, local areas).\n\n    \\b\n    Rent index (January 2023 = 100), monthly and annual change and average\n    monthly rent (GBP) from the ONS PIPR workbooks. Northern Ireland rents are\n    advertised new lets and lag the other nations by two months (blank, not\n    zero); the eight NI Broad Rental Market Areas have no ONS area code.\n\n    Examples:\n        bolster ons-private-rents --area-type country --period 2026-09\n        bolster ons-private-rents --area-type brma | grep \"Northern Ireland\"\n        bolster ons-private-rents --dataset long-run --format json\n\n    Source:\n        https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "monthly",
+            "description": "monthly: PIPR from 2015-01 (all areas). historical: chain-linked series from 2005 (nations and regions). long-run: historical before 2015 joined to monthly from 2015. Choices: ('monthly', 'historical', 'long-run') Default: 'monthly'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Month such as 2026-09 (monthly and historical); an unpublished month is an error"
+          },
+          "area_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keep one kind of area (monthly only); brma includes the eight Northern Ireland areas Choices: ('uk', 'great_britain', 'country', 'english_region', 'local_authority', 'brma')"
+          },
+          "breakdown": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "all",
+            "description": "Bedroom or dwelling-type breakdown (monthly only); every = all breakdowns Choices: ('all', 'detached', 'flat_maisonette', 'four_or_more_bed', 'one_bed', 'semidetached', 'terraced', 'three_bed', 'two_bed', 'every') Default: 'all'."
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
       "name": "bolster_psni_anti_social_behaviour",
       "description": "PSNI anti-social behaviour (ASB) incidents recorded by the police.\n\n    Calls for service recorded under the National Standard for Incident Recording, a separate\n    series from recorded crime. Workbook tables (rolling-year, year-to-date, monthly-total,\n    monthly-district) read one monthly edition: the latest 12 months to the end of a month, which\n    is not a financial year (see the ``period_type`` column). The annual table is the NISRA\n    PxStat financial-year series by area and is never combined with the workbook tables.\n\n    \\b\n    Examples:\n        bolster psni anti-social-behaviour --list-editions\n        bolster psni anti-social-behaviour --table rolling-year\n        bolster psni anti-social-behaviour --table monthly-district --period 2026-03-31\n        bolster psni anti-social-behaviour --table annual --geography dea --format csv\n\n    Source:\n        https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/anti-social-behaviour-statistics",
       "inputSchema": {
@@ -8079,6 +8913,64 @@
             ],
             "default": false,
             "description": "Resolve ATCOCodes to stop names Default: False."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "bolster_uk_house_price_index",
+      "description": "ONS UK House Price Index by country and region, with NI districts.\n\n    \\b\n    Index (January 2023 = 100), average price (GBP), annual change and\n    seasonally adjusted monthly change. The Northern Ireland series is the\n    quarterly LPS index copied forward across months (quarterly_source column).\n\n    Examples:\n        bolster uk-house-price-index --area-type country --period 2026-09\n        bolster uk-house-price-index --dataset ni-districts\n\n    Source:\n        https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/ukhousepriceindexmonthlypricestatistics",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "dataset": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "countries-regions",
+            "description": "countries-regions: monthly index, average price and changes. ni-districts: latest-quarter NI district prices. Choices: ('countries-regions', 'ni-districts') Default: 'countries-regions'."
+          },
+          "period": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Month such as 2026-09 (countries-regions); an unpublished month is an error"
+          },
+          "area_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Keep one kind of area (countries-regions only) Choices: ('uk', 'great_britain', 'country', 'english_region')"
+          },
+          "force_refresh": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": false,
+            "description": "Bypass cache and re-download. Default: False."
           }
         },
         "type": "object"
