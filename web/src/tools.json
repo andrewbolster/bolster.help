@@ -2253,18 +2253,6 @@
             ],
             "default": null,
             "description": "Met Office API order name for precipitation data (or set MAP_IMAGES_ORDER_NAME env var) Default: None."
-          },
-          "output": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": "precipitation.png",
-            "description": "Output filename for the precipitation map image (default: precipitation.png) Default: 'precipitation.png'."
           }
         },
         "type": "object"
@@ -5588,18 +5576,6 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
-          "output": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Write GeoJSON to FILE (default: stdout)"
-          },
           "force_refresh": {
             "anyOf": [
               {
@@ -8695,18 +8671,6 @@
       "inputSchema": {
         "additionalProperties": false,
         "properties": {
-          "db_path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Snapshot store location (default: ~/.cache/bolster/snapshots/translink_vmi.db)"
-          },
           "group_by": {
             "anyOf": [
               {
@@ -8800,18 +8764,6 @@
             ],
             "default": false,
             "description": "Resolve ATCOCodes to stop names before storing Default: False."
-          },
-          "db_path": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "default": null,
-            "description": "Snapshot store location (default: ~/.cache/bolster/snapshots/translink_vmi.db)"
           },
           "watch": {
             "anyOf": [
