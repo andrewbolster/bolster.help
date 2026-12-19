@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.1.20] - 2026-12-19
+
+- chore: refresh the MCP tool snapshot after the origin stopped exposing server paths (#46)
+
+
 ## [0.1.19] - 2026-12-19
 
 - chore: refresh the MCP tool snapshot (150 -> 166 tools) (#45)
